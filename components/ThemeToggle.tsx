@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 
 /**
  * Light/dark theme switch. The initial theme is applied before first paint
- * by the inline script in app/layout.tsx (saved choice > system preference
- * > light). This button flips the `dark` class on <html>, saves the choice
+ * by the inline script in app/layout.tsx (default white/light; dark only
+ * if previously chosen). This button flips the `dark` class on <html>, saves the choice
  * to localStorage, and updates the browser theme-color.
  */
 export default function ThemeToggle({ className = "" }: { className?: string }) {

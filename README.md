@@ -30,7 +30,7 @@ Complete portfolio website + admin panel, built to deploy on **Vercel**
 - **Light / dark theme** toggle (sun/moon button in header, admin and login):
   light is the approved white/blue design; dark uses the original portfolio's
   near-black (`#08090d`) + orange (`#ff6b2b`) palette. Choice is saved in
-  `localStorage`; first visit follows the visitor's system preference.
+  `localStorage`; default for every new visitor is the white/light theme.
 - If the database is empty/not connected, pages still render with honest
   "in preparation" project placeholders — no fake projects, stats or testimonials
 

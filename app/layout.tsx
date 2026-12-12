@@ -21,15 +21,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f9fc" },
-    { media: "(prefers-color-scheme: dark)", color: "#08090d" },
-  ],
+  // Default theme is white/light for every new visitor.
+  themeColor: "#f7f9fc",
 };
 
 // Runs before first paint so there is no flash of the wrong theme:
-// saved choice (localStorage "theme") > system preference > light.
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");}}catch(e){}})();`;
+// default is white/light; dark applies only if the visitor previously
+// chose it with the toggle (saved in localStorage "theme").
+const THEME_INIT_SCRIPT = `(function(){try{if(localStorage.getItem("theme")==="dark"){document.documentElement.classList.add("dark");var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content","#08090d");}}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
