@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal: #0b5fd7;
+  --color-royal-dark: #094eae;
+  --color-navy: #0e1e3a;
+  --color-ink: #14181f;
+  --color-body: #4b5565;
+  --color-pale: #f7f9fc;
+  --color-line: #d6e4f5;
+  --font-sans: "Plus Jakarta Sans", ui-sans-system, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: #f7f9fc;
+  color: #14181f;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Soft pale-blue edge glows, like the approved sample design */
+.glow-bg {
+  background:
+    radial-gradient(560px 380px at -8% 12%, rgba(11, 95, 215, 0.13), transparent 65%),
+    radial-gradient(620px 420px at 108% 4%, rgba(11, 95, 215, 0.12), transparent 65%),
+    #f7f9fc;
+}
+.glow-soft {
+  background:
+    radial-gradient(520px 340px at 105% 30%, rgba(11, 95, 215, 0.09), transparent 65%),
+    #ffffff;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #0b5fd7;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: #0b5fd7; color: #fff; font-weight: 600; font-size: 14px;
+  padding: 11px 24px; border-radius: 999px; transition: background .2s, transform .2s;
+}
+.btn-primary:hover { background: #094eae; transform: translateY(-1px); }
+.btn-outline {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: #fff; color: #0b5fd7; font-weight: 600; font-size: 14px;
+  padding: 11px 24px; border-radius: 999px; border: 1px solid #c9dcf2;
+  transition: border-color .2s, transform .2s;
+}
+.btn-outline:hover { border-color: #0b5fd7; transform: translateY(-1px); }
+
+.card {
+  background: #fff;
+  border: 1px solid #d6e4f5;
+  border-radius: 16px;
+}
+
+.input {
+  width: 100%; border: 1px solid #c9dcf2; border-radius: 10px;
+  padding: 10px 14px; font-size: 14px; background: #fff; color: #14181f;
+  outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.input:focus { border-color: #0b5fd7; box-shadow: 0 0 0 3px rgba(11, 95, 215, .14); }
+.label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #24344d; }
+
+/* Shield-shaped portrait clip (rounded top, tapering bottom point) */
+.shield-clip {
+  clip-path: path("M 30 0 L 370 0 Q 400 0 400 40 L 400 330 Q 400 400 200 500 Q 0 400 0 330 L 0 40 Q 0 0 30 0 Z");
+}
+
+/* Blueprint-style thumbnail for projects without photos yet */
+.blueprint {
+  background:
+    linear-gradient(rgba(11, 95, 215, .08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 95, 215, .08) 1px, transparent 1px),
+    linear-gradient(150deg, #eef5fd, #ffffff);
+  background-size: 26px 26px, 26px 26px, auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
