@@ -10,7 +10,7 @@ export default async function AdminSettingsPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <h1 className="text-3xl font-extrabold tracking-tight">Settings</h1>
-      <p className="mb-8 mt-2 text-[#4b5565]">
+      <p className="mb-8 mt-2 text-[var(--body)]">
         Contact details and social links shown on the website, including the
         floating WhatsApp button number.
       </p>

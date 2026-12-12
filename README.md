@@ -27,6 +27,10 @@ Complete portfolio website + admin panel, built to deploy on **Vercel**
 - `/contact` — working contact form (saved to database) + WhatsApp/email/phone
 - Floating **WhatsApp button** on every public page (number `03449211845` → `wa.me/923449211845`, pre-filled message)
 - **Download CV** button appears only after a CV is uploaded in admin
+- **Light / dark theme** toggle (sun/moon button in header, admin and login):
+  light is the approved white/blue design; dark uses the original portfolio's
+  near-black (`#08090d`) + orange (`#ff6b2b`) palette. Choice is saved in
+  `localStorage`; first visit follows the visitor's system preference.
 - If the database is empty/not connected, pages still render with honest
   "in preparation" project placeholders — no fake projects, stats or testimonials
 

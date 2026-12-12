@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LoginForm } from "@/components/admin-forms";
+import ThemeToggle from "@/components/ThemeToggle";
 import { isDbConfigured } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -9,13 +10,14 @@ export const metadata: Metadata = { title: "Admin Login", robots: { index: false
 export default function AdminLoginPage() {
   const dbReady = isDbConfigured();
   return (
-    <main className="glow-bg flex min-h-screen items-center justify-center px-4 py-16">
+    <main className="glow-bg relative flex min-h-screen items-center justify-center px-4 py-16">
+      <ThemeToggle className="absolute right-5 top-5" />
       <div className="card w-full max-w-md p-8 shadow-xl shadow-blue-100">
         <p className="text-center text-xl font-bold">
-          <span className="text-[#0b5fd7]">✦</span> Muneeb<span className="text-[#0b5fd7]">.</span>
+          <span className="text-[var(--accent)]">✦</span> Muneeb<span className="text-[var(--accent)]">.</span>
         </p>
         <h1 className="mt-2 text-center text-2xl font-extrabold tracking-tight">Admin Login</h1>
-        <p className="mb-7 mt-2 text-center text-sm text-[#4b5565]">
+        <p className="mb-7 mt-2 text-center text-sm text-[var(--body)]">
           Manage projects, CV and contact messages.
         </p>
         {!dbReady && (
@@ -27,7 +29,7 @@ export default function AdminLoginPage() {
         )}
         <LoginForm />
         <p className="mt-6 text-center text-sm">
-          <Link href="/" className="font-semibold text-[#0b5fd7] hover:underline">
+          <Link href="/" className="font-semibold text-[var(--accent)] hover:underline">
             ← Back to website
           </Link>
         </p>

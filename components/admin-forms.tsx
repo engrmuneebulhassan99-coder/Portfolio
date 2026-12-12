@@ -115,11 +115,11 @@ export function ProjectForm({
           <div className="flex flex-wrap gap-4">
             {project.images.map((src) => (
               <label key={src} className="grid justify-items-center gap-2 text-xs font-semibold">
-                <span className="relative block h-24 w-32 overflow-hidden rounded-xl border border-[#d6e4f5]">
+                <span className="relative block h-24 w-32 overflow-hidden rounded-xl border border-[var(--line)]">
                   <Image src={src} alt="Project image" fill className="object-cover" sizes="128px" />
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <input type="checkbox" name="keepImages" value={src} defaultChecked className="h-4 w-4 accent-[#0b5fd7]" />
+                  <input type="checkbox" name="keepImages" value={src} defaultChecked className="h-4 w-4 accent-[var(--accent-bg)]" />
                   Keep
                 </span>
               </label>
@@ -135,11 +135,11 @@ export function ProjectForm({
 
       <div className="flex flex-wrap gap-6">
         <label className="flex items-center gap-2 text-sm font-semibold">
-          <input type="checkbox" name="published" defaultChecked={project ? project.published : true} className="h-4 w-4 accent-[#0b5fd7]" />
+          <input type="checkbox" name="published" defaultChecked={project ? project.published : true} className="h-4 w-4 accent-[var(--accent-bg)]" />
           Published (visible on website)
         </label>
         <label className="flex items-center gap-2 text-sm font-semibold">
-          <input type="checkbox" name="featured" defaultChecked={project?.featured ?? false} className="h-4 w-4 accent-[#0b5fd7]" />
+          <input type="checkbox" name="featured" defaultChecked={project?.featured ?? false} className="h-4 w-4 accent-[var(--accent-bg)]" />
           Featured on home page
         </label>
       </div>
@@ -176,7 +176,7 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
         <div>
           <label className="label" htmlFor="whatsappNumber">WhatsApp number (digits, international)</label>
           <input id="whatsappNumber" name="whatsappNumber" required defaultValue={settings.whatsappNumber} className="input" placeholder="923449211845" />
-          <p className="mt-1.5 text-xs text-[#4b5565]">03449211845 becomes 923449211845.</p>
+          <p className="mt-1.5 text-xs text-[var(--body)]">03449211845 becomes 923449211845.</p>
         </div>
         <div>
           <label className="label" htmlFor="phoneDisplay">Phone (display)</label>

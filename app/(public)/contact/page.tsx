@@ -20,9 +20,9 @@ export default async function ContactPage() {
         <div className="mb-12 text-center">
           <p className="eyebrow">Let&apos;s Connect</p>
           <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Have an idea to <span className="text-[#0b5fd7]">design or build?</span>
+            Have an idea to <span className="text-[var(--accent)]">design or build?</span>
           </h1>
-          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-[#4b5565]">
+          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-[var(--body)]">
             I&apos;m open to learning opportunities, engineering collaborations and
             design discussions. Send the form, or message me directly on WhatsApp.
           </p>
@@ -38,17 +38,17 @@ export default async function ContactPage() {
             >
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-green-700">Fastest reply</p>
               <p className="mt-1.5 text-lg font-bold">Chat on WhatsApp ↗</p>
-              <p className="mt-1 text-sm text-[#4b5565]">Tap to start a conversation with a ready message.</p>
+              <p className="mt-1 text-sm text-[var(--body)]">Tap to start a conversation with a ready message.</p>
             </a>
             {details.map((item) => {
               const inner = (
                 <>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b5fd7]">{item.label}</p>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">{item.label}</p>
                   <p className="mt-1.5 break-words font-bold">{item.value}</p>
                 </>
               );
               return item.href ? (
-                <a key={item.label} href={item.href} className="card block p-6 transition hover:-translate-y-0.5 hover:!border-[#9ec2ee]">
+                <a key={item.label} href={item.href} className="card block p-6 transition hover:-translate-y-0.5 hover:!border-[var(--line-accent)]">
                   {inner}
                 </a>
               ) : (

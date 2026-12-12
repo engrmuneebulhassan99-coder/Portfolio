@@ -96,8 +96,8 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
               onClick={() => setFilter(cat.value)}
               className={
                 filter === cat.value
-                  ? "rounded-full bg-[#0b5fd7] px-5 py-2 text-[13px] font-bold text-white"
-                  : "rounded-full border border-[#c9dcf2] bg-white px-5 py-2 text-[13px] font-bold text-[#24344d] hover:border-[#0b5fd7] hover:text-[#0b5fd7]"
+                  ? "rounded-full bg-[var(--accent-bg)] px-5 py-2 text-[13px] font-bold text-white"
+                  : "rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-5 py-2 text-[13px] font-bold text-[var(--heading-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
               }
             >
               {cat.label}
@@ -122,13 +122,13 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
               <PlaceholderCard key={p.title} {...p} />
             ))}
           </div>
-          <p className="mx-auto mt-8 max-w-xl text-center text-sm text-[#4b5565]">
+          <p className="mx-auto mt-8 max-w-xl text-center text-sm text-[var(--body)]">
             Real project case studies are being prepared. They will appear here with photos,
             design process and results as each project is documented.
           </p>
         </>
       ) : visible.length === 0 ? (
-        <p className="py-10 text-center text-[#4b5565]">No projects match your search.</p>
+        <p className="py-10 text-center text-[var(--body)]">No projects match your search.</p>
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((p) => (

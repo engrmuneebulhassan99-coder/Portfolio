@@ -24,7 +24,7 @@ export default async function AdminDashboard() {
   return (
     <div>
       <h1 className="text-3xl font-extrabold tracking-tight">Dashboard</h1>
-      <p className="mt-2 text-[#4b5565]">Manage Muneeb&apos;s portfolio: projects, CV and contact messages.</p>
+      <p className="mt-2 text-[var(--body)]">Manage Muneeb&apos;s portfolio: projects, CV and contact messages.</p>
 
       {!isDbConfigured() && (
         <p className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
@@ -35,10 +35,10 @@ export default async function AdminDashboard() {
 
       <div className="mt-8 grid gap-5 sm:grid-cols-3">
         {cards.map((card) => (
-          <Link key={card.label} href={card.href} className="card block p-6 transition hover:-translate-y-0.5 hover:!border-[#9ec2ee]">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b5fd7]">{card.label}</p>
+          <Link key={card.label} href={card.href} className="card block p-6 transition hover:-translate-y-0.5 hover:!border-[var(--line-accent)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">{card.label}</p>
             <p className="mt-2 text-3xl font-extrabold tracking-tight">{card.value}</p>
-            <p className="mt-1 text-sm text-[#4b5565]">{card.sub}</p>
+            <p className="mt-1 text-sm text-[var(--body)]">{card.sub}</p>
           </Link>
         ))}
       </div>
@@ -52,17 +52,17 @@ export default async function AdminDashboard() {
       {messages.length > 0 && (
         <section className="mt-12">
           <h2 className="text-xl font-bold">Latest messages</h2>
-          <div className="card mt-4 divide-y divide-[#e3eef9]">
+          <div className="card mt-4 divide-y divide-[var(--line-soft)]">
             {messages.slice(0, 5).map((m) => (
-              <Link key={m.id} href={`/admin/messages/${m.id}`} className="flex flex-wrap items-center justify-between gap-2 px-6 py-4 hover:bg-[#f7f9fc]">
+              <Link key={m.id} href={`/admin/messages/${m.id}`} className="flex flex-wrap items-center justify-between gap-2 px-6 py-4 hover:bg-[var(--bg)]">
                 <span>
                   <strong>{m.name}</strong>{" "}
-                  <span className="text-sm text-[#4b5565]">— {m.subject || "No subject"}</span>
+                  <span className="text-sm text-[var(--body)]">— {m.subject || "No subject"}</span>
                   {!m.isRead && (
-                    <span className="ml-2 rounded-full bg-[#0b5fd7] px-2 py-0.5 text-[10px] font-bold uppercase text-white">New</span>
+                    <span className="ml-2 rounded-full bg-[var(--accent-bg)] px-2 py-0.5 text-[10px] font-bold uppercase text-white">New</span>
                   )}
                 </span>
-                <span className="text-xs text-[#4b5565]">{new Date(m.createdAt).toLocaleString()}</span>
+                <span className="text-xs text-[var(--body)]">{new Date(m.createdAt).toLocaleString()}</span>
               </Link>
             ))}
           </div>

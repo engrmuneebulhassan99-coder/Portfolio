@@ -14,7 +14,7 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
   if (!project) notFound();
   return (
     <div className="mx-auto max-w-3xl">
-      <Link href="/admin/projects" className="text-sm font-bold text-[#0b5fd7] hover:underline">← All projects</Link>
+      <Link href="/admin/projects" className="text-sm font-bold text-[var(--accent)] hover:underline">← All projects</Link>
       <h1 className="mb-8 mt-4 text-3xl font-extrabold tracking-tight">Edit Project</h1>
       <ProjectForm action={updateProject.bind(null, project.id)} project={project} submitLabel="Save Changes" />
     </div>

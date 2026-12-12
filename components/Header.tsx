@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 const LINKS = [
   { href: "/", label: "Home" },
@@ -22,18 +23,18 @@ export default function Header() {
     <header className="absolute inset-x-0 top-0 z-40">
       <div className="mx-auto flex w-[92%] max-w-6xl items-center justify-between gap-4 py-5">
         <Link href="/" className="flex items-baseline gap-1.5" aria-label="Muneeb home">
-          <span className="text-[#0b5fd7]" aria-hidden="true">✦</span>
-          <span className="text-xl font-bold tracking-tight text-[#14181f]">
-            Muneeb<span className="text-[#0b5fd7]">.</span>
+          <span className="text-[var(--accent)]" aria-hidden="true">✦</span>
+          <span className="text-xl font-bold tracking-tight text-[var(--ink)]">
+            Muneeb<span className="text-[var(--accent)]">.</span>
           </span>
-          <span className="ml-1 hidden text-[10px] font-bold tracking-[0.18em] text-[#4b5565] sm:inline">
+          <span className="ml-1 hidden text-[10px] font-bold tracking-[0.18em] text-[var(--body)] sm:inline">
             SKY COM
           </span>
         </Link>
 
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-1 rounded-full border border-[#d6e4f5] bg-white/80 p-1.5 backdrop-blur md:flex"
+          className="hidden items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface)]/80 p-1.5 backdrop-blur md:flex"
         >
           {LINKS.map((link) => (
             <Link
@@ -41,8 +42,8 @@ export default function Header() {
               href={link.href}
               className={
                 isActive(link.href)
-                  ? "rounded-full bg-[#0b5fd7] px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white"
-                  : "rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#24344d] hover:text-[#0b5fd7]"
+                  ? "rounded-full bg-[var(--accent-bg)] px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white"
+                  : "rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--heading-soft)] hover:text-[var(--accent)]"
               }
             >
               {link.label}
@@ -51,6 +52,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Link href="/contact" className="btn-primary hidden !px-5 !py-2.5 text-[13px] sm:inline-flex">
             Contact Me
           </Link>
@@ -59,7 +61,7 @@ export default function Header() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="rounded-full border border-[#d6e4f5] bg-white px-4 py-2 text-lg leading-none md:hidden"
+            className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-lg leading-none md:hidden"
           >
             {open ? "×" : "☰"}
           </button>
@@ -76,8 +78,8 @@ export default function Header() {
                 onClick={() => setOpen(false)}
                 className={
                   isActive(link.href)
-                    ? "rounded-xl bg-[#0b5fd7] px-4 py-3 text-sm font-bold uppercase tracking-wider text-white"
-                    : "rounded-xl px-4 py-3 text-sm font-bold uppercase tracking-wider text-[#24344d]"
+                    ? "rounded-xl bg-[var(--accent-bg)] px-4 py-3 text-sm font-bold uppercase tracking-wider text-white"
+                    : "rounded-xl px-4 py-3 text-sm font-bold uppercase tracking-wider text-[var(--heading-soft)]"
                 }
               >
                 {link.label}

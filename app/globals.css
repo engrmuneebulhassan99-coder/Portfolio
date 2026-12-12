@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Class-based dark variant: <html class="dark"> switches the whole site. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-royal: #0b5fd7;
   --color-royal-dark: #094eae;
@@ -11,25 +14,90 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-system, system-ui, sans-serif;
 }
 
-html { scroll-behavior: smooth; }
-body {
-  background: #f7f9fc;
-  color: #14181f;
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+/*
+ * Theme tokens. Components use these variables (e.g. text-[var(--body)]),
+ * so one class on <html> re-skins every page.
+ *
+ * Light = the approved white / pale-blue / royal-blue design (unchanged).
+ * Dark  = the dark palette from Muneeb's original uploaded portfolio:
+ *         near-black #08090d / #050608, surfaces #11131a / #0d0f15,
+ *         orange accent #ff6b2b with lighter oranges #ff9862 / #ff7a3c,
+ *         heading text #f4f5f7, muted text #777c89 / #858a96.
+ */
+:root {
+  color-scheme: light;
+  --bg: #f7f9fc;
+  --surface: #ffffff;
+  --surface-soft: #eef5fd;
+  --input-bg: #ffffff;
+  --ink: #14181f;
+  --heading-soft: #24344d;
+  --body: #4b5565;
+  --muted: #8a94a6;
+  --accent: #0b5fd7;
+  --accent-bg: #0b5fd7;
+  --accent-bg-hover: #094eae;
+  --on-accent: #ffffff;
+  --line: #d6e4f5;
+  --line-soft: #e3eef9;
+  --line-strong: #c9dcf2;
+  --line-accent: #9ec2ee;
+  --chip: #d6e4f5;
+  --glow: rgba(11, 95, 215, 0.13);
+  --glow-soft: rgba(11, 95, 215, 0.09);
+  --focus-ring: rgba(11, 95, 215, 0.14);
+  --bp-line: rgba(11, 95, 215, 0.08);
+  --bp-from: #eef5fd;
+  --bp-to: #ffffff;
 }
 
-/* Soft pale-blue edge glows, like the approved sample design */
+.dark {
+  color-scheme: dark;
+  --bg: #08090d;
+  --surface: #11131a;
+  --surface-soft: #171a23;
+  --input-bg: #0d0f15;
+  --ink: #f4f5f7;
+  --heading-soft: #e8eaef;
+  --body: #a7adb9;
+  --muted: #777c89;
+  --accent: #ff9862;
+  --accent-bg: #ff6b2b;
+  --accent-bg-hover: #ff7a3c;
+  --on-accent: #1c0f07;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-soft: rgba(255, 255, 255, 0.06);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --line-accent: rgba(255, 107, 43, 0.45);
+  --chip: rgba(255, 107, 43, 0.16);
+  --glow: rgba(255, 107, 43, 0.1);
+  --glow-soft: rgba(255, 107, 43, 0.07);
+  --focus-ring: rgba(255, 107, 43, 0.2);
+  --bp-line: rgba(255, 107, 43, 0.07);
+  --bp-from: #11131a;
+  --bp-to: #0d0f15;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Soft edge glows, like the approved sample design (orange-tinted in dark) */
 .glow-bg {
   background:
-    radial-gradient(560px 380px at -8% 12%, rgba(11, 95, 215, 0.13), transparent 65%),
-    radial-gradient(620px 420px at 108% 4%, rgba(11, 95, 215, 0.12), transparent 65%),
-    #f7f9fc;
+    radial-gradient(560px 380px at -8% 12%, var(--glow), transparent 65%),
+    radial-gradient(620px 420px at 108% 4%, var(--glow), transparent 65%),
+    var(--bg);
 }
 .glow-soft {
   background:
-    radial-gradient(520px 340px at 105% 30%, rgba(11, 95, 215, 0.09), transparent 65%),
-    #ffffff;
+    radial-gradient(520px 340px at 105% 30%, var(--glow-soft), transparent 65%),
+    var(--surface);
 }
 
 .eyebrow {
@@ -37,36 +105,38 @@ body {
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #0b5fd7;
+  color: var(--accent);
 }
 
 .btn-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  background: #0b5fd7; color: #fff; font-weight: 600; font-size: 14px;
+  background: var(--accent-bg); color: var(--on-accent); font-weight: 600; font-size: 14px;
   padding: 11px 24px; border-radius: 999px; transition: background .2s, transform .2s;
 }
-.btn-primary:hover { background: #094eae; transform: translateY(-1px); }
+.btn-primary:hover { background: var(--accent-bg-hover); transform: translateY(-1px); }
 .btn-outline {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  background: #fff; color: #0b5fd7; font-weight: 600; font-size: 14px;
-  padding: 11px 24px; border-radius: 999px; border: 1px solid #c9dcf2;
-  transition: border-color .2s, transform .2s;
+  background: var(--surface); color: var(--accent); font-weight: 600; font-size: 14px;
+  padding: 11px 24px; border-radius: 999px; border: 1px solid var(--line-strong);
+  transition: border-color .2s, transform .2s, background-color .25s;
 }
-.btn-outline:hover { border-color: #0b5fd7; transform: translateY(-1px); }
+.btn-outline:hover { border-color: var(--accent); transform: translateY(-1px); }
 
 .card {
-  background: #fff;
-  border: 1px solid #d6e4f5;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 16px;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .input {
-  width: 100%; border: 1px solid #c9dcf2; border-radius: 10px;
-  padding: 10px 14px; font-size: 14px; background: #fff; color: #14181f;
-  outline: none; transition: border-color .2s, box-shadow .2s;
+  width: 100%; border: 1px solid var(--line-strong); border-radius: 10px;
+  padding: 10px 14px; font-size: 14px; background: var(--input-bg); color: var(--ink);
+  outline: none; transition: border-color .2s, box-shadow .2s, background-color .25s;
 }
-.input:focus { border-color: #0b5fd7; box-shadow: 0 0 0 3px rgba(11, 95, 215, .14); }
-.label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #24344d; }
+.input::placeholder { color: var(--muted); }
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
+.label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--heading-soft); }
 
 /* Shield-shaped portrait clip (rounded top, tapering bottom point) */
 .shield-clip {
@@ -76,11 +146,29 @@ body {
 /* Blueprint-style thumbnail for projects without photos yet */
 .blueprint {
   background:
-    linear-gradient(rgba(11, 95, 215, .08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(11, 95, 215, .08) 1px, transparent 1px),
-    linear-gradient(150deg, #eef5fd, #ffffff);
+    linear-gradient(var(--bp-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-line) 1px, transparent 1px),
+    linear-gradient(150deg, var(--bp-from), var(--bp-to));
   background-size: 26px 26px, 26px 26px, auto;
 }
+
+/*
+ * Dark-mode fixes for the few non-variable utilities still in the markup:
+ * filled orange buttons/pills need dark text, status alerts need dark
+ * surfaces, and light-blue shadows become plain dark shadows.
+ */
+.dark .bg-\[var\(--accent-bg\)\] { color: var(--on-accent); }
+.dark .bg-red-50 { background-color: #2a1215; }
+.dark .hover\:bg-red-50:hover { background-color: #38181d; }
+.dark .border-red-200 { border-color: #5b232a; }
+.dark .text-red-600, .dark .text-red-700 { color: #ff9d9d; }
+.dark .bg-green-50 { background-color: #0f2417; }
+.dark .border-green-200 { border-color: #1f4d33; }
+.dark .text-green-700, .dark .text-green-800 { color: #7ee2a8; }
+.dark .bg-amber-50 { background-color: #2a1f0d; }
+.dark .border-amber-200 { border-color: #5c451a; }
+.dark .text-amber-800 { color: #ffd28a; }
+.dark .shadow-blue-100, .dark .shadow-blue-200 { --tw-shadow-color: rgba(0, 0, 0, 0.55); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

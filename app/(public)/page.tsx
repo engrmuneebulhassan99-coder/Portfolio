@@ -25,16 +25,16 @@ export default async function HomePage() {
       <section className="glow-bg overflow-hidden pb-16 pt-32 sm:pt-36">
         <div className="mx-auto grid w-[92%] max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#d6e4f5] bg-white px-4 py-1.5 text-xs font-semibold text-[#24344d]">
-              <span className="text-[#0b5fd7]" aria-hidden="true">✦</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-1.5 text-xs font-semibold text-[var(--heading-soft)]">
+              <span className="text-[var(--accent)]" aria-hidden="true">✦</span>
               Available for learning opportunities
             </span>
             <h1 className="mt-6 text-[42px] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
               Hey, I&apos;m Muneeb,
-              <span className="block text-[#0b5fd7]">Mechatronics Student</span>
+              <span className="block text-[var(--accent)]">Mechatronics Student</span>
               Based in Pakistan.
             </h1>
-            <p className="mt-6 max-w-md leading-relaxed text-[#4b5565]">
+            <p className="mt-6 max-w-md leading-relaxed text-[var(--body)]">
               I study Mechatronics Engineering at UET Peshawar. I model parts and
               assemblies in SolidWorks, draft technical drawings in AutoCAD, and I&apos;m
               learning how robotics and automation bring machines to life.
@@ -48,9 +48,9 @@ export default async function HomePage() {
                 </a>
               )}
             </div>
-            <p className="mt-8 text-sm text-[#4b5565]">
+            <p className="mt-8 text-sm text-[var(--body)]">
               Swabi, Pakistan · English, Urdu, Pashto ·{" "}
-              <a className="font-semibold text-[#0b5fd7] hover:underline" href={whatsappLink(settings.whatsappNumber)} target="_blank" rel="noopener noreferrer">
+              <a className="font-semibold text-[var(--accent)] hover:underline" href={whatsappLink(settings.whatsappNumber)} target="_blank" rel="noopener noreferrer">
                 WhatsApp
               </a>
             </p>
@@ -58,7 +58,7 @@ export default async function HomePage() {
 
           <div className="relative mx-auto w-full max-w-[420px]">
             {/* Blue contour arcs behind the portrait */}
-            <svg viewBox="0 0 440 520" className="absolute inset-0 h-full w-full" fill="none" stroke="#0b5fd7" strokeWidth="1.6" aria-hidden="true">
+            <svg viewBox="0 0 440 520" className="absolute inset-0 h-full w-full text-[var(--accent)]" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
               <path d="M20 430 Q-30 220 90 90" opacity=".55" />
               <path d="M48 450 Q-6 230 112 104" opacity=".4" />
               <path d="M76 468 Q20 240 134 118" opacity=".28" />
@@ -72,7 +72,7 @@ export default async function HomePage() {
                   <path d="M36 6 L364 6 Q394 6 394 42 L394 322 Q394 404 200 494 Q6 404 6 322 L6 42 Q6 6 36 6 Z" />
                 </clipPath>
               </defs>
-              <path d="M36 6 L364 6 Q394 6 394 42 L394 322 Q394 404 200 494 Q6 404 6 322 L6 42 Q6 6 36 6 Z" fill="#e8f1fc" />
+              <path d="M36 6 L364 6 Q394 6 394 42 L394 322 Q394 404 200 494 Q6 404 6 322 L6 42 Q6 6 36 6 Z" className="fill-[var(--surface-soft)]" />
               <image
                 href="/portrait.jpg"
                 x="0"
@@ -86,7 +86,7 @@ export default async function HomePage() {
             <Link
               href="/contact"
               aria-label="Go to contact section"
-              className="absolute -bottom-2 left-1/2 flex h-24 w-24 -translate-x-1/2 items-center justify-center rounded-full border-4 border-white bg-[#0b5fd7] text-center text-[10px] font-bold uppercase leading-tight tracking-wider text-white shadow-lg shadow-blue-200 transition hover:bg-[#094eae]"
+              className="absolute -bottom-2 left-1/2 flex h-24 w-24 -translate-x-1/2 items-center justify-center rounded-full border-4 border-[var(--surface)] bg-[var(--accent-bg)] text-center text-[10px] font-bold uppercase leading-tight tracking-wider text-white shadow-lg shadow-blue-200 transition hover:bg-[var(--accent-bg-hover)]"
             >
               Let&apos;s
               <br />
@@ -97,11 +97,11 @@ export default async function HomePage() {
       </section>
 
       {/* --------------------------- Skills strip --------------------------- */}
-      <div className="border-y border-[#d6e4f5] bg-white">
+      <div className="border-y border-[var(--line)] bg-[var(--surface)]">
         <div className="mx-auto flex w-[92%] max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5">
           {SKILLS_STRIP.map((skill) => (
             <span key={skill} className="flex items-center gap-2 text-sm font-bold">
-              <span className="text-[#0b5fd7]" aria-hidden="true">✦</span> {skill}
+              <span className="text-[var(--accent)]" aria-hidden="true">✦</span> {skill}
             </span>
           ))}
         </div>
@@ -111,13 +111,13 @@ export default async function HomePage() {
       <section className="glow-soft py-24">
         <div className="mx-auto grid w-[92%] max-w-6xl items-center gap-14 lg:grid-cols-2">
           <div className="relative mx-auto w-full max-w-[380px]">
-            <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full" fill="none" stroke="#0b5fd7" strokeWidth="1.6" aria-hidden="true">
+            <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full text-[var(--accent)]" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
               <path d="M30 330 Q-16 180 84 70" opacity=".5" />
               <path d="M58 348 Q8 190 106 84" opacity=".35" />
               <path d="M370 330 Q416 180 316 70" opacity=".5" />
               <path d="M342 348 Q392 190 294 84" opacity=".35" />
             </svg>
-            <div className="relative mx-auto aspect-square w-[84%] overflow-hidden rounded-full bg-[#e8f1fc]">
+            <div className="relative mx-auto aspect-square w-[84%] overflow-hidden rounded-full bg-[var(--surface-soft)]">
               <Image src="/portrait.jpg" alt="Muneeb Ul Hassan" fill className="object-cover object-top" sizes="380px" />
             </div>
           </div>
@@ -126,15 +126,15 @@ export default async function HomePage() {
             <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
               Engineering student learning by designing and building.
             </h2>
-            <p className="mt-5 leading-relaxed text-[#4b5565]">
+            <p className="mt-5 leading-relaxed text-[var(--body)]">
               I&apos;m Muneeb Ul Hassan from Swabi, currently studying Mechatronics
               Engineering at the University of Engineering and Technology, Peshawar.
               I enjoy the point where mechanical design, electronics and code meet —
               a mechanism is not finished when it only looks good in CAD; it has to
               move correctly and solve a real problem.
             </p>
-            <p className="mt-4 leading-relaxed text-[#4b5565]">
-              Under the name <strong className="text-[#14181f]">SKY COM</strong> I share
+            <p className="mt-4 leading-relaxed text-[var(--body)]">
+              Under the name <strong className="text-[var(--ink)]">SKY COM</strong> I share
               project updates and creative videos while building strong foundations in
               SolidWorks, AutoCAD, robotics and automation.
             </p>
@@ -157,7 +157,7 @@ export default async function HomePage() {
           ].map((fact) => (
             <div key={fact.big} className="card p-6 text-center">
               <p className="text-2xl font-extrabold tracking-tight">{fact.big}</p>
-              <p className="mt-1.5 text-sm text-[#4b5565]">{fact.small}</p>
+              <p className="mt-1.5 text-sm text-[var(--body)]">{fact.small}</p>
             </div>
           ))}
         </div>
@@ -175,7 +175,7 @@ export default async function HomePage() {
       </section>
 
       {/* ----------------------------- Portfolio ---------------------------- */}
-      <section className="bg-white py-24">
+      <section className="bg-[var(--surface)] py-24">
         <div className="mx-auto w-[92%] max-w-6xl">
           <SectionHead eyebrow="Portfolio" title="Projects that show my design work" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -198,7 +198,7 @@ export default async function HomePage() {
       </section>
 
       {/* ------------------------------ Social ------------------------------ */}
-      <section className="bg-white py-24">
+      <section className="bg-[var(--surface)] py-24">
         <div className="mx-auto w-[92%] max-w-6xl">
           <SectionHead eyebrow="Social & Video" title="Follow SKY COM" />
           <SocialCards settings={settings} />
@@ -212,7 +212,7 @@ export default async function HomePage() {
           <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
             Have an idea to design or build?
           </h2>
-          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-[#4b5565]">
+          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-[var(--body)]">
             I&apos;m open to learning opportunities, engineering collaborations and
             design discussions. Message me on WhatsApp or send the contact form.
           </p>

@@ -22,9 +22,9 @@ export default async function WhatIDoPage() {
         <div className="mx-auto w-[92%] max-w-3xl">
           <p className="eyebrow">What I Do</p>
           <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Design skills with a <span className="text-[#0b5fd7]">practical purpose</span>
+            Design skills with a <span className="text-[var(--accent)]">practical purpose</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-xl leading-relaxed text-[#4b5565]">
+          <p className="mx-auto mt-5 max-w-xl leading-relaxed text-[var(--body)]">
             These are the areas I am actively developing as a Mechatronics
             Engineering student. If you have a CAD, drawing or robotics idea to
             discuss, message me — I&apos;m always interested in real problems.
@@ -38,15 +38,15 @@ export default async function WhatIDoPage() {
         </div>
       </section>
 
-      <section className="bg-white py-24">
+      <section className="bg-[var(--surface)] py-24">
         <div className="mx-auto w-[92%] max-w-6xl">
           <SectionHead eyebrow="Process" title="How I approach a design" />
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS.map(([num, title, text]) => (
-              <div key={num} className="border-t-[3px] border-[#bcd6f5] pt-5">
-                <p className="font-extrabold text-[#0b5fd7]">{num}</p>
+              <div key={num} className="border-t-[3px] border-[var(--line-strong)] pt-5">
+                <p className="font-extrabold text-[var(--accent)]">{num}</p>
                 <h3 className="mt-2 text-lg font-bold">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4b5565]">{text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--body)]">{text}</p>
               </div>
             ))}
           </div>

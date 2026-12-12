@@ -26,16 +26,16 @@ export function WhatsAppButton({ number }: { number: string }) {
 
 export function Footer({ settings }: { settings: SiteSettings }) {
   return (
-    <footer className="border-t border-[#d6e4f5] bg-white">
-      <div className="mx-auto flex w-[92%] max-w-6xl flex-wrap items-center justify-between gap-4 py-8 text-sm text-[#4b5565]">
+    <footer className="border-t border-[var(--line)] bg-[var(--surface)]">
+      <div className="mx-auto flex w-[92%] max-w-6xl flex-wrap items-center justify-between gap-4 py-8 text-sm text-[var(--body)]">
         <p>
-          <span className="font-bold text-[#14181f]">Muneeb Ul Hassan</span> · SKY COM
+          <span className="font-bold text-[var(--ink)]">Muneeb Ul Hassan</span> · SKY COM
         </p>
         <p>Mechatronics · CAD · Robotics — Swabi, Pakistan</p>
         <div className="flex gap-5 font-semibold">
-          {settings.instagram && <a className="hover:text-[#0b5fd7]" href={settings.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>}
-          {settings.tiktok && <a className="hover:text-[#0b5fd7]" href={settings.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>}
-          {settings.youtube && <a className="hover:text-[#0b5fd7]" href={settings.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>}
+          {settings.instagram && <a className="hover:text-[var(--accent)]" href={settings.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>}
+          {settings.tiktok && <a className="hover:text-[var(--accent)]" href={settings.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>}
+          {settings.youtube && <a className="hover:text-[var(--accent)]" href={settings.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>}
         </div>
         <p>© {new Date().getFullYear()} Muneeb Ul Hassan</p>
       </div>
@@ -60,14 +60,14 @@ export function ProjectCard({ project }: { project: Project }) {
           )}
         </div>
         <div className="relative p-5 pr-16">
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b5fd7]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
             {categoryLabel(project.category)}
           </p>
           <h3 className="mt-1.5 text-lg font-bold leading-snug">{project.title}</h3>
           {project.shortDescription && (
-            <p className="mt-2 line-clamp-2 text-sm text-[#4b5565]">{project.shortDescription}</p>
+            <p className="mt-2 line-clamp-2 text-sm text-[var(--body)]">{project.shortDescription}</p>
           )}
-          <span className="absolute bottom-5 right-5 flex h-9 w-9 items-center justify-center rounded-full bg-[#0b5fd7] text-white" aria-hidden="true">
+          <span className="absolute bottom-5 right-5 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--accent-bg)] text-white" aria-hidden="true">
             ↗
           </span>
         </div>
@@ -77,10 +77,10 @@ export function ProjectCard({ project }: { project: Project }) {
 }
 
 export function BlueprintMotif({ category }: { category: string }) {
-  const stroke = "#0b5fd7";
+  const stroke = "currentColor";
   if (category === "robotics") {
     return (
-      <svg viewBox="0 0 120 90" className="h-24 w-32" fill="none" stroke={stroke} strokeWidth="2" aria-hidden="true">
+      <svg viewBox="0 0 120 90" className="h-24 w-32 text-[var(--accent)]" fill="none" stroke={stroke} strokeWidth="2" aria-hidden="true">
         <circle cx="28" cy="72" r="10" /><path d="M28 72 L58 38 L92 48" /><circle cx="58" cy="38" r="7" />
         <circle cx="92" cy="48" r="6" /><path d="M92 48 L104 34 M92 48 L106 54" /><path d="M12 84 H108" strokeDasharray="4 5" />
       </svg>
@@ -88,14 +88,14 @@ export function BlueprintMotif({ category }: { category: string }) {
   }
   if (category === "drawing") {
     return (
-      <svg viewBox="0 0 120 90" className="h-24 w-32" fill="none" stroke={stroke} strokeWidth="2" aria-hidden="true">
+      <svg viewBox="0 0 120 90" className="h-24 w-32 text-[var(--accent)]" fill="none" stroke={stroke} strokeWidth="2" aria-hidden="true">
         <rect x="24" y="14" width="72" height="56" /><circle cx="60" cy="42" r="16" /><circle cx="60" cy="42" r="5" />
         <path d="M24 80 H96 M24 76 v8 M96 76 v8" /><path d="M60 14 V70 M24 42 H96" strokeDasharray="4 5" />
       </svg>
     );
   }
   return (
-    <svg viewBox="0 0 120 90" className="h-24 w-32" fill="none" stroke={stroke} strokeWidth="2" aria-hidden="true">
+    <svg viewBox="0 0 120 90" className="h-24 w-32 text-[var(--accent)]" fill="none" stroke={stroke} strokeWidth="2" aria-hidden="true">
       <circle cx="60" cy="45" r="24" /><circle cx="60" cy="45" r="9" />
       <path d="M60 12v12M60 66v12M27 45h12M81 45h12M37 22l8 8M75 60l8 8M83 22l-8 8M45 60l-8 8" />
     </svg>
@@ -128,12 +128,12 @@ export function PlaceholderCard({ category, title, text }: (typeof PLACEHOLDER_P
         <BlueprintMotif category={category} />
       </div>
       <div className="relative p-5 pr-16">
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b5fd7]">
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
           {categoryLabel(category)}
         </p>
         <h3 className="mt-1.5 text-lg font-bold leading-snug">{title}</h3>
-        <p className="mt-2 text-sm text-[#4b5565]">{text}</p>
-        <span className="absolute bottom-5 right-5 flex h-9 w-9 items-center justify-center rounded-full bg-[#d6e4f5] text-[#0b5fd7]" aria-hidden="true">
+        <p className="mt-2 text-sm text-[var(--body)]">{text}</p>
+        <span className="absolute bottom-5 right-5 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--chip)] text-[var(--accent)]" aria-hidden="true">
           ↗
         </span>
       </div>
@@ -181,11 +181,11 @@ export function FocusCards() {
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {FOCUS_AREAS.map((area) => (
         <article key={area.title} className="card p-6">
-          <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="#14181f" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" className="h-8 w-8 text-[var(--ink)]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d={area.icon} />
           </svg>
           <h3 className="mt-4 text-[17px] font-bold">{area.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-[#4b5565]">{area.text}</p>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--body)]">{area.text}</p>
         </article>
       ))}
     </div>
@@ -216,12 +216,12 @@ export function EducationList() {
       {EDUCATION.map((item, i) => (
         <article
           key={item.title}
-          className={`card grid gap-2 p-6 sm:grid-cols-[150px_1fr] sm:gap-6 ${i === 0 ? "!border-[#9ec2ee] bg-[#f2f8ff]" : ""}`}
+          className={`card grid gap-2 p-6 sm:grid-cols-[150px_1fr] sm:gap-6 ${i === 0 ? "!border-[var(--line-accent)] bg-[var(--surface-soft)]" : ""}`}
         >
-          <p className="text-xs font-bold uppercase tracking-wider text-[#0b5fd7]">{item.period}</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">{item.period}</p>
           <div>
             <h3 className="font-bold">{item.title}</h3>
-            <p className="mt-1 text-sm text-[#4b5565]">{item.place}</p>
+            <p className="mt-1 text-sm text-[var(--body)]">{item.place}</p>
           </div>
         </article>
       ))}
@@ -240,13 +240,13 @@ export function SocialCards({ settings }: { settings: SiteSettings }) {
       {cards.map((card) => (
         <article key={card.name} className="card p-6">
           <h3 className="text-lg font-bold">{card.name}</h3>
-          <p className="mt-1 text-sm font-semibold text-[#0b5fd7]">{card.handle}</p>
-          <p className="mt-2 text-sm text-[#4b5565]">{card.text}</p>
+          <p className="mt-1 text-sm font-semibold text-[var(--accent)]">{card.handle}</p>
+          <p className="mt-2 text-sm text-[var(--body)]">{card.text}</p>
           <a
             href={card.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-block text-sm font-bold text-[#0b5fd7] hover:underline"
+            className="mt-4 inline-block text-sm font-bold text-[var(--accent)] hover:underline"
           >
             Visit {card.name} ↗
           </a>
